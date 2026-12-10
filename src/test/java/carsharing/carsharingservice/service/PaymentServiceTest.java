@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -14,6 +15,7 @@ import carsharing.carsharingservice.dto.payment.PaymentRequestDto;
 import carsharing.carsharingservice.dto.payment.PaymentResponseDto;
 import carsharing.carsharingservice.dto.payment.PaymentResponseFullInfoDto;
 import carsharing.carsharingservice.exception.notfound.PaymentNotFoundException;
+import carsharing.carsharingservice.exception.notfound.RentalNotFoundException;
 import carsharing.carsharingservice.mapper.PaymentMapper;
 import carsharing.carsharingservice.model.Car;
 import carsharing.carsharingservice.model.Payment;
@@ -425,5 +427,21 @@ class PaymentServiceTest {
 
         assertThatThrownBy(() -> paymentService.updatePaymentStatus("noId", mockAuth))
                 .isInstanceOf(PaymentNotFoundException.class);
+    }
+
+    @Test
+    @DisplayName("Throws exception when rental does not exist")
+    void savePaymentSession_RentalNotFound() {
+        Authentication mockAuth = mock(Authentication.class);
+
+        when(rentalRepository.findById(99L))
+                .thenReturn(Optional.empty());
+
+        PaymentRequestDto request =
+                new PaymentRequestDto(99L, "PAYMENT");
+
+        assertThatThrownBy(() -> paymentService.savePaymentSession(request, mockAuth))
+                .isInstanceOf(RentalNotFoundException.class);
+        verify(paymentRepository, never()).save(any());
     }
 }
