@@ -28,6 +28,7 @@ import java.time.LocalDate;
 import java.util.List;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class RentalServiceImpl implements RentalService {
@@ -56,6 +57,7 @@ public class RentalServiceImpl implements RentalService {
     }
 
     @Override
+    @Transactional
     public RentalResponseDto save(Long userId, RentalRequestDto rentalDto) {
         Long carId = rentalDto.getCarId();
         Car car = carRepository.findById(carId)
@@ -157,6 +159,7 @@ public class RentalServiceImpl implements RentalService {
     }
 
     @Override
+    @Transactional
     public RentalResponseDto returnRental(Long userId, Long rentalId) {
         Rental existingRental = rentalRepository.findByUserIdAndId(userId, rentalId)
                 .orElseThrow(() -> new RentalNotFoundException(rentalId));
