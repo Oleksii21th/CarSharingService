@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import carsharing.carsharingservice.dto.rental.RentalDetailsDto;
@@ -20,6 +21,7 @@ import carsharing.carsharingservice.exception.badrequest.InvalidDateException;
 import carsharing.carsharingservice.exception.badrequest.TwiceReturnedRentalException;
 import carsharing.carsharingservice.exception.notfound.CarNotFoundException;
 import carsharing.carsharingservice.exception.notfound.RentalNotFoundException;
+import carsharing.carsharingservice.exception.notfound.UserNotFoundException;
 import carsharing.carsharingservice.mapper.RentalMapper;
 import carsharing.carsharingservice.model.Car;
 import carsharing.carsharingservice.model.Payment;
@@ -470,5 +472,21 @@ class RentalServiceTest {
 
         verify(carRepository, times(0)).save(any());
         verify(rentalRepository, times(0)).save(any());
+    }
+
+    @Test
+    @DisplayName("Should throw UserNotFoundException "
+            + "and decrease car inventory when user does not exist")
+    void save_UserNotFound_ThrowsExceptionAndDecreasesInventory() {
+        when(carRepository.findById(1L)).thenReturn(Optional.of(car));
+        when(userRepository.findById(999L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(UserNotFoundException.class,
+                () -> rentalService.save(999L, rentalRequestDto));
+        assertThat(car.getInventory()).isEqualTo(0);
+
+        verify(carRepository).save(any(Car.class));
+        verifyNoInteractions(telegramNotificationService);
     }
 }
