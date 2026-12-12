@@ -1,7 +1,6 @@
 package carsharing.carsharingservice.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
@@ -476,7 +475,8 @@ class RentalServiceTest {
     }
 
     @Test
-    @DisplayName("Should throw UserNotFoundException and decrease car inventory when user does not exist")
+    @DisplayName("Should throw UserNotFoundException "
+            + "and decrease car inventory when user does not exist")
     void save_UserNotFound_ThrowsExceptionAndDecreasesInventory() {
         when(carRepository.findById(1L)).thenReturn(Optional.of(car));
         when(userRepository.findById(999L))
