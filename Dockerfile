@@ -1,8 +1,8 @@
 FROM maven:3.9.5-eclipse-temurin-17 AS build
 WORKDIR /app
-COPY pom.xml .
-COPY src ./src
-COPY codeStyles ./codeStyles
+COPY monolith/pom.xml .
+COPY monolith/src ./src
+COPY monolith/codeStyles ./codeStyles
 RUN mvn clean install -DskipTests
 
 FROM eclipse-temurin:17-jdk-jammy AS builder
