@@ -6,10 +6,10 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>3.5.4</version>
-        <relativePath/>
+        <relativePath>../pom.xml</relativePath>
     </parent>
     <groupId>carsharing</groupId>
-    <artifactId>carsharingservice</artifactId>
+    <artifactId>monolith</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>Car-Sharing-Service</name>
     <description>Car sharing service</description>

@@ -213,9 +213,6 @@ System uses a relational database with four main entities: User, Car, Rental, an
 
 ---
 
-## Video Representation
-<https://youtu.be/p1TUqOvCCKE>
-
 ## Contact
 
 - **Developer**: Oleksii Babych
